@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Fund Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="app-container">
+        <header>
+            <h1>Personal Fund Manager</h1>
+            <p>Master your finances with precision</p>
+        </header>
+
+        <section class="dashboard-grid">
+            <!-- Input Panel -->
+            <div class="card glass shadow-lg input-panel">
+                <div class="card-header">
+                    <h2>Budget Inputs</h2>
+                </div>
+                
+                <div class="input-group">
+                    <label for="salary">Monthly Salary (RS)</label>
+                    <input type="number" id="salary" value="5000" min="0" step="100">
+                </div>
+
+                <!-- NEW: Add Category Form -->
+                <div class="add-category-form">
+                    <div class="input-row">
+                        <input type="text" id="new-category-name" placeholder="Category Name" aria-label="New Category Name">
+                        <button id="add-category-btn" class="btn-primary">Add Category</button>
+                    </div>
+                </div>
+
+                <div id="category-inputs" class="category-inputs">
+                    <!-- Categories will be injected here by JS -->
+                </div>
+
+                <div class="validation-container">
+                    <div id="total-percent-display">Total: <span>100%</span></div>
+                    <div id="validation-warning" class="warning hidden">Total cannot exceed 100% (Limit: 100%)</div>
+                </div>
+            </div>
+
+            <!-- Visualization Panel -->
+            <div class="card glass shadow-lg viz-panel">
+                <div class="card-header">
+                    <h2>Allocation Overview</h2>
+                </div>
+                <div class="chart-container">
+                    <canvas id="budgetChart"></canvas>
+                </div>
+                <div id="amount-summary" class="amount-summary">
+                    <!-- Summary cards will be injected here by JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; Habi Pyatha</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
