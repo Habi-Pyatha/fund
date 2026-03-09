@@ -51,7 +51,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 }
             },
-            cutout: '70%'
+            cutout: '70%',
+            aspectRatio: window.innerWidth < 600 ? 1 : 2
         }
     });
 
